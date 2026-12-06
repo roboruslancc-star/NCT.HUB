@@ -1070,7 +1070,7 @@ local NCTHUB = (function()
         if au then
             return au
         end
-        return LocalPlayer:WaitForChild("PlayerGui")
+        return j:WaitForChild("PlayerGui")
     end
     local lastMouseTime, lastMousePos = nil, Vector2.zero
     local function getMousePosition()
@@ -2719,7 +2719,7 @@ local NCTHUB = (function()
                     Parent = b3,
                 })
             end
-            aq(b7, "check")
+            applyIcon(b7, "check")
             local b8 = Create("UIScale", { Parent = b7 })
             local b9 = CreateLabel({
                 Position = UDim2.fromOffset(aV and 36 or 14, 0),
@@ -10842,7 +10842,7 @@ local NCTHUB = (function()
             if type(b1) == "number" then
                 b3 = "rbxassetid://" .. math.floor(b1)
             elseif type(b1) == "string" and ({ avatar = true, headshot = true })[b1:lower()] then
-                b3 = "rbxthumb://type=AvatarHeadShot&id=" .. LocalPlayer.UserId .. "&w=420&h=420"
+                b3 = "rbxthumb://type=AvatarHeadShot&id=" .. j.UserId .. "&w=420&h=420"
             else
                 local b5, b6, b7 = pcall(bW._resolveBackground, bW, tostring(b1))
                 if b5 then
@@ -13011,22 +13011,22 @@ local NCTHUB = (function()
             b7 = Create("UIScale", { Scale = 0.975, Parent = bW })
             tween(b7, { Scale = 1 }, 0.4, Enum.EasingStyle.Quint)
         end
-        ah(b1, { BackgroundTransparency = 0.8 }, 0.2, Enum.EasingStyle.Quad)
-        ah(b3, { Transparency = 0 }, 0.2, Enum.EasingStyle.Quad)
-        ah(b0, { Thickness = b6, Transparency = 0.72 }, 0.35, Enum.EasingStyle.Quint)
-        ah(b2, { Offset = Vector2.new(1, 0) }, 0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
-        ah(b4, { Rotation = 540 }, 2.2, Enum.EasingStyle.Quad)
+        tween(b1, { BackgroundTransparency = 0.8 }, 0.2, Enum.EasingStyle.Quad)
+        tween(b3, { Transparency = 0 }, 0.2, Enum.EasingStyle.Quad)
+        tween(b0, { Thickness = b6, Transparency = 0.72 }, 0.35, Enum.EasingStyle.Quint)
+        tween(b2, { Offset = Vector2.new(1, 0) }, 0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut)
+        tween(b4, { Rotation = 540 }, 2.2, Enum.EasingStyle.Quad)
         task.spawn(function()
             task.wait(0.75)
-            ah(b1, { BackgroundTransparency = 0.9 }, 0.35, Enum.EasingStyle.Sine)
-            ah(b0, { Thickness = b6 / 2, Transparency = 0.85 }, 0.35, Enum.EasingStyle.Sine)
+            tween(b1, { BackgroundTransparency = 0.9 }, 0.35, Enum.EasingStyle.Sine)
+            tween(b0, { Thickness = b6 / 2, Transparency = 0.85 }, 0.35, Enum.EasingStyle.Sine)
             task.wait(0.35)
-            ah(b1, { BackgroundTransparency = 0.84 }, 0.3, Enum.EasingStyle.Sine)
-            ah(b0, { Thickness = b6 * 0.85, Transparency = 0.76 }, 0.3, Enum.EasingStyle.Sine)
+            tween(b1, { BackgroundTransparency = 0.84 }, 0.3, Enum.EasingStyle.Sine)
+            tween(b0, { Thickness = b6 * 0.85, Transparency = 0.76 }, 0.3, Enum.EasingStyle.Sine)
             task.wait(0.4)
-            ah(b1, { BackgroundTransparency = 1 }, 0.55, Enum.EasingStyle.Quad)
-            ah(b3, { Transparency = 1 }, 0.65, Enum.EasingStyle.Quad)
-            ah(b0, { Thickness = b6, Transparency = 1 }, 0.65, Enum.EasingStyle.Quad)
+            tween(b1, { BackgroundTransparency = 1 }, 0.55, Enum.EasingStyle.Quad)
+            tween(b3, { Transparency = 1 }, 0.65, Enum.EasingStyle.Quad)
+            tween(b0, { Thickness = b6, Transparency = 1 }, 0.65, Enum.EasingStyle.Quad)
             task.wait(0.7)
             b1:Destroy()
             b_:Destroy()
@@ -17270,7 +17270,7 @@ local NCTHUB = (function()
             ec.Text = el and "Save changes" or "Publish"
             d9.Visible = false
             local em = cx()
-            d8.Text = em and ("Your name is hidden, so you publish as " .. cd) or ("You publish as " .. LocalPlayer.DisplayName)
+            d8.Text = em and ("Your name is hidden, so you publish as " .. cd) or ("You publish as " .. j.DisplayName)
             ee()
             ei()
             d0.CanvasPosition = Vector2.zero
@@ -20104,8 +20104,8 @@ local NCTHUB = (function()
     end
     a2.Unload = a2.Destroy
     function Library:Destroy()
-        for cb = #Library.Windows, 1, -1 do
-            local cc = Library.Windows[cb]
+        for cb = #k.Windows, 1, -1 do
+            local cc = k.Windows[cb]
             if cc then
                 cc:Destroy()
             end
