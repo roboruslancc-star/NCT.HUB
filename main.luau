@@ -9,7 +9,7 @@ local Library = loadstring(game:HttpGet(
 -- Create Window
 local Window = Library:Window({
     Title = "My First Script",
-    Icon = "home",
+    Icon = "house",
     Keybind = Enum.KeyCode.RightControl,
     Size = UDim2.fromOffset(650, 450),
     Theme = "Midnight",
