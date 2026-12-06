@@ -2389,7 +2389,7 @@ local NCTHUB = (function()
             local bM = bL + #bA - 1
             return bH(bK:sub(1, bL - 1))
                 .. '<font color="#'
-                .. z.Accent:ToHex()
+                .. (Theme and Theme.Accent or Color3.fromRGB(128, 160, 246)):ToHex()
                 .. '"><b>'
                 .. bH(bK:sub(bL, bM))
                 .. "</b></font>"
