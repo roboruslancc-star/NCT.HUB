@@ -13495,17 +13495,26 @@ local NCTHUB = (function()
         self:_renderIdentity(true)
     end
     function a2:_renderIdentity(bW)
-        for bX, bY in ipairs(self._identity.Names) do
-            if bY.Kind == "User" then
-                bY.Label.Text = self._hideName and "@hidden" or ("@" .. j.Name)
-            else
-                bY.Label.Text = self._hideName and "Hidden" or LocalPlayer.DisplayName
+        local identity = self._identity or { Names = {}, Avatars = {} }
+        local playerName = (LocalPlayer and LocalPlayer.Name) or "Player"
+        local displayName = (LocalPlayer and LocalPlayer.DisplayName) or playerName
+        for _, entry in ipairs(identity.Names or {}) do
+            if entry.Label and entry.Label.Parent then
+                if entry.Kind == "User" then
+                    entry.Label.Text = self._hideName and "@hidden" or ("@" .. playerName)
+                else
+                    entry.Label.Text = self._hideName and "Hidden" or displayName
+                end
             end
         end
-        local bX = bW and 0 or 0.2
-        for bY, bZ in ipairs(self._identity.Avatars) do
-            tween(bZ.Image, { ImageTransparency = self._hideAvatar and 1 or 0 }, bX)
-            tween(bZ.Placeholder, { ImageTransparency = self._hideAvatar and 0.2 or 1 }, bX)
+        local duration = bW and 0 or 0.2
+        for _, entry in ipairs(identity.Avatars or {}) do
+            if entry.Image and entry.Image.Parent then
+                tween(entry.Image, { ImageTransparency = self._hideAvatar and 1 or 0 }, duration)
+            end
+            if entry.Placeholder and entry.Placeholder.Parent then
+                tween(entry.Placeholder, { ImageTransparency = self._hideAvatar and 0.2 or 1 }, duration)
+            end
         end
     end
     function a2:SetHideName(bW)
