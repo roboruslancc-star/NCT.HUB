@@ -9,6 +9,16 @@ local NCTHUB = (function()
     local MarketplaceService = game:GetService("MarketplaceService")
     local Stats = game:GetService("Stats")
     local LocalPlayer = PlayersService.LocalPlayer
+    local function getServerPlayerCounts()
+        local current, maximum = 0, 0
+        pcall(function()
+            current = #PlayersService:GetPlayers()
+        end)
+        pcall(function()
+            maximum = tonumber(PlayersService.MaxPlayers) or 0
+        end)
+        return tostring(current) .. "/" .. tostring(maximum)
+    end
     local Library = {}
     Library.Flags = {}
     Library.Windows = {}
@@ -642,6 +652,9 @@ local NCTHUB = (function()
             return nil
         end
         local z = x:gsub("^lucide:", "")
+        if z == "home" then
+            z = "house"
+        end
         local A = loadLucideIcons()
         if not A then
             return nil
@@ -1057,7 +1070,7 @@ local NCTHUB = (function()
         if au then
             return au
         end
-        return j:WaitForChild("PlayerGui")
+        return LocalPlayer:WaitForChild("PlayerGui")
     end
     local lastMouseTime, lastMousePos = nil, Vector2.zero
     local function getMousePosition()
@@ -10829,7 +10842,7 @@ local NCTHUB = (function()
             if type(b1) == "number" then
                 b3 = "rbxassetid://" .. math.floor(b1)
             elseif type(b1) == "string" and ({ avatar = true, headshot = true })[b1:lower()] then
-                b3 = "rbxthumb://type=AvatarHeadShot&id=" .. j.UserId .. "&w=420&h=420"
+                b3 = "rbxthumb://type=AvatarHeadShot&id=" .. LocalPlayer.UserId .. "&w=420&h=420"
             else
                 local b5, b6, b7 = pcall(bW._resolveBackground, bW, tostring(b1))
                 if b5 then
@@ -14138,7 +14151,7 @@ local NCTHUB = (function()
             Parent = b_,
         })
         return function()
-            local b6 = #PlayersService:GetPlayers() .. "/" .. f.MaxPlayers .. " players"
+            local b6 = getServerPlayerCounts() .. " players"
             b3.Text = b4 and ("by " .. b4 .. "  \u{b7}  " .. b6) or b6
         end
     end
@@ -15006,7 +15019,7 @@ local NCTHUB = (function()
                 b9.Ping(cj, Library._healthColor(cj, 90, 180, true))
             end
             if b8.Players then
-                b8.Players.Text = #PlayersService:GetPlayers() .. "/" .. f.MaxPlayers
+                b8.Players.Text = getServerPlayerCounts()
             end
             if cd then
                 cd.Text = bA(os.clock() - ce)
@@ -17257,7 +17270,7 @@ local NCTHUB = (function()
             ec.Text = el and "Save changes" or "Publish"
             d9.Visible = false
             local em = cx()
-            d8.Text = em and ("Your name is hidden, so you publish as " .. cd) or ("You publish as " .. j.DisplayName)
+            d8.Text = em and ("Your name is hidden, so you publish as " .. cd) or ("You publish as " .. LocalPlayer.DisplayName)
             ee()
             ei()
             d0.CanvasPosition = Vector2.zero
@@ -19013,7 +19026,7 @@ local NCTHUB = (function()
                 Size = UDim2.fromScale(math.clamp(1 - (cV - 40) / 360, 0.05, 1), 1),
                 BackgroundColor3 = Library._healthColor(cV, 90, 180, true),
             }, 0.4, Enum.EasingStyle.Quint)
-            cI.Text = #PlayersService:GetPlayers() .. "/" .. f.MaxPlayers
+            cI.Text = getServerPlayerCounts()
             local cW = self.CurrentTab
             cK.Text = cW and cW.Name or "-"
         end
@@ -20091,8 +20104,8 @@ local NCTHUB = (function()
     end
     a2.Unload = a2.Destroy
     function Library:Destroy()
-        for cb = #k.Windows, 1, -1 do
-            local cc = k.Windows[cb]
+        for cb = #Library.Windows, 1, -1 do
+            local cc = Library.Windows[cb]
             if cc then
                 cc:Destroy()
             end
