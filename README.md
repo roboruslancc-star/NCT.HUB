@@ -29,10 +29,10 @@ An island-UI-style interface library (floating window with a mini-island, mesh/n
 The module returns a single table — `NCTHUB` (this is the `Library`):
 
 ```lua
-local NCTHUB = loadstring(game:HttpGet("https://your-host/NCT.HUB.luau"))()
+local NCTHUB = loadstring(game:HttpGet("https://raw.githubusercontent.com/roboruslancc-star/NCT.HUB/refs/heads/main/lib.luau"))()
 
 -- Or load it from a file (for executors with readfile support):
-local NCTHUB = loadstring(readfile("NCT.HUB.luau"))()
+local NCTHUB = loadstring(readfile("lib.luau"))()
 ```
 
 After loading, the following global fields are available:
@@ -611,7 +611,7 @@ If the executor does not have filesystem permissions, the library will display a
 ## 15. Full Example
 
 ```lua
-local NCTHUB = loadstring(game:HttpGet("https://your-host/NCT.HUB.luau"))()
+local NCTHUB = loadstring(game:HttpGet("https://raw.githubusercontent.com/roboruslancc-star/NCT.HUB/refs/heads/main/lib.luau"))()
 
 local Window = NCTHUB:Window({
     Title = "NCT.HUB | Demo Game",
