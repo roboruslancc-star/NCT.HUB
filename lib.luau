@@ -786,9 +786,12 @@ local NCTHUB = (function()
     end
     local function _()
         table.clear(T)
-        for aa = #n, 1, -1 do
-            local ab = n[aa]
-            T[Z(Library.Theme[ab])] = ab
+        for aa = #ThemeKeys, 1, -1 do
+            local ab = ThemeKeys[aa]
+            local ac = Library.Theme[ab]
+            if typeof(ac) == "Color3" then
+                T[Z(ac)] = ab
+            end
         end
     end
     _()
